@@ -42,10 +42,14 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | Tag | O que é |
 |---|---|
 | `inicio` | Ponto de partida: só a aplicação (a `main`) |
+| `aula-2.1` | Aula 2.1 (o que é um contêiner): sem mudança de código, mesmo estado de `inicio` |
+| `aula-2.2` | Aula 2.2 (namespaces): sem mudança de código, mesmo estado de `inicio` |
+| `aula-2.3` | Aula 2.3 (cgroups): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.4` | Estado ao final da aula 2.4 (Dockerfile e `.dockerignore`) |
 | `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres) |
+| `aula-2.6` | Provisória: mesmo estado de `aula-2.5` até a aula 2.6 (persistência de dados) ser escrita |
 
-Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
+A tag `aula-2.7` (imagens de produção) ainda não foi criada: entra junto com a aula. Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
 
 ```bash
 git tag --list                         # ver todas
