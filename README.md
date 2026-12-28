@@ -46,7 +46,7 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | `aula-2.2` | Aula 2.2 (namespaces): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.3` | Aula 2.3 (cgroups): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.4` | Estado ao final da aula 2.4 (Dockerfile e `.dockerignore`) |
-| `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres) |
+| `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres): `compose.yaml` e `.env.example`; o `.env` não é versionado (`cp .env.example .env`) |
 | `aula-2.6` | Provisória: mesmo estado de `aula-2.5` até a aula 2.6 (persistência de dados) ser escrita |
 
 A tag `aula-2.7` (imagens de produção) ainda não foi criada: entra junto com a aula. Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
