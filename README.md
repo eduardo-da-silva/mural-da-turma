@@ -47,7 +47,7 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | `aula-2.3` | Aula 2.3 (cgroups): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.4` | Estado ao final da aula 2.4 (Dockerfile e `.dockerignore`) |
 | `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres): `compose.yaml` e `.env.example`; o `.env` não é versionado (`cp .env.example .env`) |
-| `aula-2.6` | Provisória: mesmo estado de `aula-2.5` até a aula 2.6 (persistência de dados) ser escrita |
+| `aula-2.6` | Estado ao final da aula 2.6 (persistência de dados): `compose.override.yaml` de desenvolvimento, com `./app` montado em `/app/app` (somente leitura) e o uvicorn com `--reload`; o Compose o junta ao `compose.yaml` sozinho (para ignorá-lo: `docker compose -f compose.yaml ...`) |
 
 A tag `aula-2.7` (imagens de produção) ainda não foi criada: entra junto com a aula. Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
 
