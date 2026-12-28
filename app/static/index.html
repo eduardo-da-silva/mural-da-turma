@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mural da Turma</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+  form{display:grid;gap:.5rem;margin-bottom:2rem}
+  input,textarea,button{font:inherit;padding:.5rem}
+  li{margin:.6rem 0;list-style:none;border-left:4px solid #2a6f8f;padding-left:.7rem}
+  small{color:#666}
+  footer{margin-top:3rem;color:#666;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Mural da Turma</h1>
+<form id="form">
+  <input name="autor" placeholder="Seu nome" maxlength="80" required>
+  <textarea name="texto" placeholder="Seu recado" maxlength="280" required></textarea>
+  <button>Publicar</button>
+</form>
+<ul id="lista"></ul>
+<footer>versão <span id="versao">…</span></footer>
+<script>
+async function carregar() {
+  const recados = await (await fetch("/recados")).json();
+  document.getElementById("lista").innerHTML = recados
+    .map(r => `<li><strong>${r.autor}</strong><br>${r.texto}<br><small>${r.criado_em ?? ""}</small></li>`)
+    .join("");
+}
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const dados = Object.fromEntries(new FormData(e.target));
+  await fetch("/recados", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(dados)});
+  e.target.reset();
+  carregar();
+});
+fetch("/version").then(r => r.json()).then(v => document.getElementById("versao").textContent = v.version);
+carregar();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Mural da Turma
+
+Aplicação-âncora do curso Fundamentos de DevOps (IFC Araquari). Um mural de recados simples, feito para ser **levado até a nuvem**: o foco do curso é o que acontece ao redor do código, não o código.
+
+## Rotas
+
+| Rota | O que faz |
+|---|---|
+| `GET /health` | O processo está vivo (não consulta o banco) |
+| `GET /ready` | O app está pronto: o banco responde (`503` se não) |
+| `GET /version` | Versão em execução, vinda de `APP_VERSION` (padrão `dev`) |
+| `GET /recados` | Lista os recados |
+| `POST /recados` | Cria um recado (`autor` e `texto`) |
+| `GET /` | Página do mural |
+
+## Configuração (variáveis de ambiente)
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `DATABASE_URL` | `sqlite:///./mural.db` | Ex.: `postgresql+psycopg://usuario:senha@host:5432/banco` |
+| `APP_VERSION` | `dev` | Mostrada em `/version`; o pipeline a define com o SHA do commit |
+
+## Rodar localmente
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q
+uvicorn app.main:app --reload
+```
+
+## Observação
+
+A página inicial insere os recados com `innerHTML`, sem escapar. É uma simplificação consciente, usada numa aula de segurança sobre XSS.
+
+## Dockerfile, Compose e demais arquivos
+
+Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gabarito` traz a versão de referência, aula a aula.
+
+## Tags: olhar uma aula específica
+
+| Tag | O que é |
+|---|---|
+| `inicio` | Ponto de partida: só a aplicação (a `main`) |
+| `aula-2.4` | Estado ao final da aula 2.4 (Dockerfile e `.dockerignore`) |
+| `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres) |
+
+Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
+
+```bash
+git tag --list                         # ver todas
+git checkout aula-2.4                  # só olhar (HEAD solto)
+git switch -c minha-aula-2.4 aula-2.4  # trabalhar a partir dela
+git diff inicio aula-2.4               # ver o que a aula acrescentou
+```
