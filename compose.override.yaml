@@ -1,0 +1,16 @@
+# Desenvolvimento: o código de ./app entra no contêiner sem rebuild
+# e o uvicorn reinicia sozinho quando um arquivo .py muda.
+# O Compose junta este arquivo ao compose.yaml automaticamente;
+# para ignorá-lo: docker compose -f compose.yaml ...
+services:
+  app:
+    volumes:
+      - ./app:/app/app:ro
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
