@@ -1,0 +1,11 @@
+# Configuração do ruff para o Mural (aula 3.4).
+target-version = "py313"
+
+[lint]
+# As regras padrão do ruff, mais a ordem dos imports (I) e a sintaxe moderna do Python (UP).
+extend-select = ["I", "UP"]
+
+[lint.per-file-ignores]
+# Na inicialização e no /ready, qualquer falha do banco vira "indisponível" (503):
+# o except Exception é intencional nesses dois pontos.
+"app/main.py" = ["BLE001"]

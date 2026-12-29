@@ -1,0 +1,26 @@
+# Dependabot: abre pull requests quando sai versão nova de uma dependência.
+version: 2
+updates:
+  # requirements.txt e requirements-dev.txt
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+
+  # A imagem base (FROM) do Dockerfile
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+
+  # As actions (uses:) dos workflows em .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
