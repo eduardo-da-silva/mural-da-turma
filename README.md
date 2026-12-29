@@ -50,8 +50,19 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | `aula-2.6` | Estado ao final da aula 2.6 (persistência de dados): `compose.override.yaml` de desenvolvimento, com `./app` montado em `/app/app` (somente leitura) e o uvicorn com `--reload`; o Compose o junta ao `compose.yaml` sozinho (para ignorá-lo: `docker compose -f compose.yaml ...`) |
 | `aula-2.7` | Estado ao final da aula 2.7 (imagens de produção): `Dockerfile` em dois estágios (*multi-stage*: dependências instaladas num estágio de build, imagem final só com o necessário), com `HEALTHCHECK` em `/health` feito com o `urllib` do Python; para testar a imagem de produção no Compose, sem o override: `docker compose -f compose.yaml up -d --build` |
 | `aula-3.1` | Estado ao final da aula 3.1 (o que é integração contínua): `.github/workflows/ci.yml` mínimo, disparado por `push` e `pull_request`, com um job `testes` que faz o `actions/checkout` e imprime o SHA do commit, o evento e a data; ainda sem testes (entram na aula 3.2). Validado com o `actionlint`; o primeiro run só acontece depois que o repositório for enviado ao GitHub |
+| `aula-3.2` | Estado ao final da aula 3.2 (pipeline de testes): o `ci.yml` dispara em `push` só na `main` e em `pull_request`; o job `testes` usa um serviço `postgres:16` com healthcheck, o `actions/setup-python` (Python 3.13, cache do pip), instala o `requirements-dev.txt`, roda o `pytest -q` e faz um teste de integração (uvicorn com `DATABASE_URL` apontando para o serviço, `/ready` e um recado gravado e lido no Postgres) |
 
 Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
+
+## Branch `commit-ruim`: um commit que quebra um teste
+
+A branch `commit-ruim` tem **um** commit sobre a `aula-3.2` (`refactor: lê a versão da variável VERSION`) que faz o `/version` ignorar o `APP_VERSION`; o teste `test_version_le_a_variavel_de_ambiente` falha. É material da aula 3.2: aplica-se o commit numa branch de teste para ver o pipeline ficar vermelho. Nunca integrá-lo na `main` nem na `gabarito`.
+
+```bash
+git fetch origin commit-ruim:commit-ruim   # cria a branch local (o remoto pode se chamar curso)
+git switch -c teste-ruim                   # branch de teste, a partir do trabalho atual
+git cherry-pick commit-ruim                # aplica o commit ruim
+```
 
 ```bash
 git tag --list                         # ver todas
