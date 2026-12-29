@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  # por enquanto, só identifica o commit; os testes entram na aula 3.2
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Identificar o commit
+        env:
+          SHA: ${{ github.sha }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          echo "Commit: $SHA"
+          echo "Evento: $EVENTO"
+          echo "Data:   $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
