@@ -44,6 +44,7 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | `inicio` | Ponto de partida: só a aplicação (a `main`) |
 | `aula-1.1` | Aula 1.1 (o que é DevOps e como o curso funciona): sem mudança de código, mesmo estado de `inicio` |
 | `aula-1.2` | Aula 1.2 (Git por dentro: commits, histórico e Conventional Commits): sem mudança de código, mesmo estado de `inicio` |
+| `aula-1.3` | Aula 1.3 (branches, merge e conflitos): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.1` | Aula 2.1 (o que é um contêiner): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.2` | Aula 2.2 (namespaces): sem mudança de código, mesmo estado de `inicio` |
 | `aula-2.3` | Aula 2.3 (cgroups): sem mudança de código, mesmo estado de `inicio` |
