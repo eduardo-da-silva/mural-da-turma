@@ -1,14 +1,33 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  # por enquanto, só identifica o commit; os testes entram na aula 3.2
   testes:
     runs-on: ubuntu-latest
+
+    # Postgres descartável, só para este job: existe enquanto o job roda.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mural
+          POSTGRES_PASSWORD: senha-descartavel-do-ci
+          POSTGRES_DB: mural
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mural -d mural"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
+
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
@@ -21,3 +40,32 @@ jobs:
           echo "Commit: $SHA"
           echo "Evento: $EVENTO"
           echo "Data:   $(date -u '+%Y-%m-%d %H:%M:%S') UTC"
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Instalar as dependências
+        run: |
+          pip install -r requirements-dev.txt
+
+      - name: Rodar os testes
+        run: |
+          pytest -q
+
+      - name: Testar com o Postgres
+        env:
+          DATABASE_URL: postgresql+psycopg://mural:senha-descartavel-do-ci@localhost:5432/mural
+        run: |
+          uvicorn app.main:app --port 8010 &
+          timeout 30 bash -c 'until curl -fsS localhost:8010/ready; do sleep 1; done'
+          echo
+          curl -fsS -X POST localhost:8010/recados \
+            -H 'Content-Type: application/json' \
+            -d '{"autor": "CI", "texto": "gravado no Postgres"}'
+          echo
+          curl -fsS localhost:8010/recados | grep 'gravado no Postgres'
+          kill %1
