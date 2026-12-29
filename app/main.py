@@ -56,7 +56,7 @@ def create_app(engine: Engine | None = None) -> FastAPI:
 
     @app.get("/version")
     def version():
-        return {"version": os.getenv("APP_VERSION", "dev")}
+        return {"version": os.getenv("VERSION", "dev")}
 
     @app.get("/recados")
     def listar():
