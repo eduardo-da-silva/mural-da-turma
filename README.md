@@ -49,6 +49,7 @@ Não fazem parte da `main`: os alunos os escrevem durante o curso. A branch `gab
 | `aula-2.5` | Estado ao final da aula 2.5 (Compose com Postgres): `compose.yaml` e `.env.example`; o `.env` não é versionado (`cp .env.example .env`) |
 | `aula-2.6` | Estado ao final da aula 2.6 (persistência de dados): `compose.override.yaml` de desenvolvimento, com `./app` montado em `/app/app` (somente leitura) e o uvicorn com `--reload`; o Compose o junta ao `compose.yaml` sozinho (para ignorá-lo: `docker compose -f compose.yaml ...`) |
 | `aula-2.7` | Estado ao final da aula 2.7 (imagens de produção): `Dockerfile` em dois estágios (*multi-stage*: dependências instaladas num estágio de build, imagem final só com o necessário), com `HEALTHCHECK` em `/health` feito com o `urllib` do Python; para testar a imagem de produção no Compose, sem o override: `docker compose -f compose.yaml up -d --build` |
+| `aula-3.1` | Estado ao final da aula 3.1 (o que é integração contínua): `.github/workflows/ci.yml` mínimo, disparado por `push` e `pull_request`, com um job `testes` que faz o `actions/checkout` e imprime o SHA do commit, o evento e a data; ainda sem testes (entram na aula 3.2). Validado com o `actionlint`; o primeiro run só acontece depois que o repositório for enviado ao GitHub |
 
 Novas tags surgem conforme as aulas são escritas. Aulas sem mudança de código apontam para o mesmo commit da aula anterior.
 
